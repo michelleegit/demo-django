@@ -63,3 +63,19 @@ docker compose down
 ```
 
 ## Sistema em execução
+
+### Página inicial
+
+![Página inicial do projeto](docs/images/pagina-inicial.png)
+
+### Listagem de mensagens
+
+![Listagem de mensagens com categorias e tags](docs/images/lista-de-mensagens.png)
+
+### Formulário de cadastro
+
+![Validação do formulário de cadastro](docs/images/validacao-do-formulario.png)
+
+### Gerenciamento de tags
+
+![Tags cadastradas no painel administrativo do Django](docs/images/tags-no-painel-admin.png)
