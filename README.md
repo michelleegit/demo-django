@@ -1,6 +1,6 @@
 # demo-django
 
-Projeto desenvolvido seguindo o roteiro "Construindo um site com Django + Tailwind + Docker" — parte 4.
+Projeto desenvolvido seguindo o roteiro "Construindo um site com Django + Tailwind + Docker" — parte 5.
 
 * Aluna: Michelle de Oliveira Pinheiro
 * Disciplina: BCC481 – Programação Web
@@ -8,7 +8,7 @@ Projeto desenvolvido seguindo o roteiro "Construindo um site com Django + Tailwi
 
 ## Sobre o projeto
 
-Site simples feito em Django 5.1, estilizado com Tailwind CSS (via CDN), com dados salvos em SQLite e executado dentro de um container Docker. A página inicial lista as mensagens cadastradas pelo painel administrativo do Django, mostrando o autor, a categoria e as tags de cada uma.
+Site simples feito em Django 5.1, estilizado com Tailwind CSS (via CDN), com dados salvos em SQLite e executado dentro de um container Docker. A página inicial lista as mensagens cadastradas pelo painel administrativo ou pelo formulário disponível no próprio site, mostrando o autor, a categoria e as tags de cada uma.
 
 ## O que foi feito
 
@@ -30,11 +30,23 @@ Site simples feito em Django 5.1, estilizado com Tailwind CSS (via CDN), com dad
 ### Parte 4 — relacionamento muitos-para-muitos (N:N)
 
 * Novo modelo `Tag`, com o campo `nome` do tipo `SlugField` (único).
-* O modelo `Mensagem` ganhou o campo `tags`, um `ManyToManyField` para `Tag` com `blank=True` e `related_name="mensagens"`. O Django criou automaticamente a tabela intermediária `home_mensagem_tags`, que guarda os pares (mensagem, tag).
+* O modelo `Mensagem` ganhou um `ManyToManyField` para `Tag` com `blank=True` e `related_name="mensagens"`. O Django criou automaticamente a tabela intermediária `home_mensagem_tags`, que guarda os pares (mensagem, tag).
 * Migração gerada e aplicada (`0004_tag_mensagem_tags`).
 * Painel admin: `Tag` foi registrada, o filtro lateral da lista de mensagens ganhou "tags" e o campo de tags usa `filter_horizontal`, com dois painéis (disponíveis e escolhidas).
 * Dados inseridos pelo shell do Django, usando a API do ORM: criação de tags com `create` e `get_or_create`, criação de mensagem com categoria e associação de tags com `tags.add()`.
 * Página inicial: as tags de cada mensagem aparecem abaixo do conteúdo, no formato `#tag`, protegidas por `{% if m.tags.all %}`.
+
+### Parte 5 — formulário e cadastro de mensagens
+
+* Criado `MensagemForm` em `home/forms.py`, utilizando `ModelForm` para gerar o formulário a partir do modelo `Mensagem`.
+* Adicionado o campo `tags` ao formulário para permitir informar tags como texto, separadas por vírgulas.
+* Criada a view `nova_mensagem`, responsável por exibir o formulário e processar os dados enviados pelo método POST.
+* Implementada a validação dos dados com `form.is_valid()` e o salvamento da mensagem no banco de dados com `form.save()`.
+* Implementada a criação e associação das tags informadas, utilizando `slugify`, `get_or_create()` e `mensagem.tags.add()`, evitando a duplicação de tags já existentes.
+* Criada a rota `/nova/` e o template `templates/home/nova.html`, com formulário HTML, proteção CSRF e exibição de erros de validação.
+* Adicionado à página inicial um link para cadastrar novas mensagens.
+* Implementada uma mensagem de confirmação usando o framework de mensagens do Django. A confirmação aparece após o cadastro e desaparece depois de atualizar a página.
+* Testado o cadastro de mensagens, a validação dos campos e o reaproveitamento de tags existentes.
 
 ## Como executar
 
@@ -42,7 +54,7 @@ Site simples feito em Django 5.1, estilizado com Tailwind CSS (via CDN), com dad
 docker compose up --build
 ```
 
-O site fica em http://localhost:8000 e o painel administrativo em http://localhost:8000/admin/.
+O site fica em http://localhost:8000, o formulário de cadastro em http://localhost:8000/nova/ e o painel administrativo em http://localhost:8000/admin/.
 
 Para parar o projeto, use `Ctrl+C` e depois:
 
